@@ -20,6 +20,8 @@ h1:focus,h2:focus{outline:none}
 .t th,.t td{padding:12px 10px!important}
 #us .t{min-width:0!important}#us .t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#us .t tbody,#us .t tr,#us .t th,#us .t td{display:block;width:auto!important;border:0!important}
 #us .t th{padding:12px 16px!important}#us .t td{padding:10px 16px 0!important;overflow-wrap:normal!important}#us .t td:last-child{padding:6px 16px 16px!important}#us .t td:has(>br:only-child){display:none}}
+#home [data-t$=Start],#home [data-t$=End]{white-space:nowrap}
+@media(max-width:600px){#dates td{overflow-wrap:normal!important}#dates .t{min-width:0!important;font-size:min(18px,4.4vw)}#dates .t th,#dates .t td{padding:12px 8px!important}}
 @media(max-width:350px){header>div{padding-inline:14px!important}header img{width:124px!important}h1{font-size:33px!important}#your-rights h1{font-size:26px!important}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#nav,.ends,#teachers,footer{display:none!important}.page+.page{break-before:page}img,li,tr{break-inside:avoid}}</style></head>
@@ -113,13 +115,12 @@ h1:focus,h2:focus{outline:none}
 <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 40px clamp(20px, 4vw, 40px) 72px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px 56px; padding-top: 40px; border-top: 3px solid #002664">
 <div>
-<h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #002664">ESOL: <span data-t="term"></span></h2>
+<h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #002664">ESOL / SEE: <span data-t="term"></span></h2>
 <p style="margin: 0"><span data-t="esolStart"></span> to <span data-t="esolEnd"></span></p>
-<p id="aefsline" style="margin: 10px 0 0"><strong>AEFS (11042NAT):</strong> <span data-t="aefsStart"></span> to <span data-t="aefsEnd"></span></p>
 </div>
 <div>
-<h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #002664">SEE: <span data-t="term"></span></h2>
-<p style="margin: 0"><span data-t="seeStart"></span> to <span data-t="seeEnd"></span></p>
+<h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #002664">AEFS: <span data-t="term"></span></h2>
+<p style="margin: 0"><span data-t="aefsStart"></span> to <span data-t="aefsEnd"></span></p>
 </div>
 <div>
 <h2 style="margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; color: #002664">Have a question?</h2>
@@ -140,7 +141,7 @@ h1:focus,h2:focus{outline:none}
 <h2 style="flex: 1 1 250px; margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; color: #002664; text-wrap: balance">ESOL / SEE term dates</h2>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <div role="group" aria-label="Choose a term" id="terms" style="display: flex; flex-wrap: wrap; gap: 10px"></div>
-<div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 320px"><thead><tr><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 24%"><span data-t="d_term"></span></th><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 38%">Start</th><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 38%">Finish</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; background: #EEF3FA; color: #002664; font-weight: 700; border-bottom: 1px solid #C3CCD8">Beginner English, FESOL, BESOL, RESOL and EFS</th><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_eS"></span></td><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_eF"></span></td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; background: #EEF3FA; color: #002664; font-weight: 700; border-bottom: 1px solid #C3CCD8">AEFS (11042NAT)</th><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_aS"></span></td><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_aF"></span></td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; background: #EEF3FA; color: #002664; font-weight: 700; border-bottom: 1px solid #C3CCD8">SEE</th><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_sS"></span></td><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_sF"></span></td></tr></tbody></table></div>
+<div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 320px"><thead><tr><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 24%"><span data-t="d_term"></span></th><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 38%">Start</th><th scope="col" style="text-align: left; padding: 12px 16px; background: #002664; color: #FFFFFF; font-weight: 700; width: 38%">Finish</th></tr></thead><tbody><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; background: #EEF3FA; color: #002664; font-weight: 700; border-bottom: 1px solid #C3CCD8">Beginner English, FESOL, BESOL, RESOL and EFS</th><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_eS"></span></td><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_eF"></span></td></tr><tr><th scope="row" style="text-align: left; vertical-align: top; padding: 14px 16px; background: #EEF3FA; color: #002664; font-weight: 700; border-bottom: 1px solid #C3CCD8">AEFS (11042NAT)</th><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_aS"></span></td><td style="vertical-align: top; padding: 14px 16px; border-bottom: 1px solid #C3CCD8; overflow-wrap: anywhere"><span data-t="d_aF"></span></td></tr></tbody></table></div>
 <div style="box-sizing: border-box; padding: 24px 26px; background: #FFF6D6; border-radius: 8px; display: flex; flex-direction: column; gap: 12px"><h3 style="margin: 0; font-size: 23px; line-height: 1.25; font-weight: 800; color: #002664; letter-spacing: -0.005em">Public holidays</h3><ul style="margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px" id="hols"></ul></div>
 </div>
 </section>
@@ -482,25 +483,25 @@ h1:focus,h2:focus{outline:none}
 </footer>
 <script>
 (function(){
-// Term dates: name, months, ESOL start, ESOL finish, AEFS start, AEFS finish, SEE start, SEE finish (year-month-day).
+// Term dates: name, months, ESOL start, ESOL finish, AEFS start, AEFS finish (year-month-day).
 var T=[
-["Term 1 2027", "January – April", "2027-01-25", "2027-04-09", "2027-02-01", "2027-04-09", "2027-01-25", "2027-04-10"],
-["Term 2 2027", "April – July", "2027-04-27", "2027-07-02", "2027-04-27", "2027-06-18", "2027-04-27", "2027-07-03"],
-["Term 3 2027", "July – September", "2027-07-19", "2027-09-24", "2027-07-19", "2027-09-24", "2027-07-19", "2027-09-25"],
-["Term 4 2027", "October – December", "2027-10-11", "2027-12-10", "2027-10-11", "2027-12-03", "2027-10-11", "2027-12-11"],
-["Term 1 2028", "January – April", "2028-01-24", "2028-04-07", "2028-02-07", "2028-04-07", "2028-01-24", "2028-04-08"],
-["Term 2 2028", "April – July", "2028-04-24", "2028-06-30", "2028-04-24", "2028-06-23", "2028-04-24", "2028-07-01"],
-["Term 3 2028", "July – September", "2028-07-24", "2028-09-29", "2028-07-24", "2028-09-29", "2028-07-24", "2028-09-30"],
-["Term 4 2028", "October – December", "2028-10-16", "2028-12-15", "2028-10-16", "2028-12-08", "2028-10-16", "2028-12-16"]
+["Term 1 2027", "January – April", "2027-01-25", "2027-04-09", "2027-02-01", "2027-04-09"],
+["Term 2 2027", "April – July", "2027-04-27", "2027-07-02", "2027-04-27", "2027-06-18"],
+["Term 3 2027", "July – September", "2027-07-19", "2027-09-24", "2027-07-19", "2027-09-24"],
+["Term 4 2027", "October – December", "2027-10-11", "2027-12-10", "2027-10-11", "2027-12-03"],
+["Term 1 2028", "January – April", "2028-01-24", "2028-04-07", "2028-02-07", "2028-04-07"],
+["Term 2 2028", "April – July", "2028-04-24", "2028-06-30", "2028-04-24", "2028-06-23"],
+["Term 3 2028", "July – September", "2028-07-24", "2028-09-29", "2028-07-24", "2028-09-29"],
+["Term 4 2028", "October – December", "2028-10-16", "2028-12-15", "2028-10-16", "2028-12-08"]
 ];
 // Public holidays for each term.
-var HOL={"Term 1 2027": ["Australia Day: Tuesday 26 January (all classes except AEFS, which starts later)", "Easter Friday: 26 March", "Easter Monday: 29 March"], "Term 2 2027": ["ANZAC Day holiday: Monday 26 April", "King’s Birthday: Monday 14 June"], "Term 3 2027": ["There are no public holidays in Term 3."], "Term 4 2027": ["There are no public holidays in Term 4."], "Term 1 2028": ["Australia Day: Wednesday 26 January (all classes except AEFS, which starts later)"], "Term 2 2028": ["ANZAC Day: Tuesday 25 April", "King’s Birthday: Monday 12 June"], "Term 3 2028": ["There are no public holidays in Term 3."], "Term 4 2028": ["There are no public holidays in Term 4."]};
+var HOL={"Term 1 2027": ["Australia Day: Tuesday 26/01/2027 (all classes except AEFS, which starts later)", "Easter Friday: 26/03/2027", "Easter Monday: 29/03/2027"], "Term 2 2027": ["ANZAC Day holiday: Monday 26/04/2027", "King’s Birthday: Monday 14/06/2027"], "Term 3 2027": ["There are no public holidays in Term 3."], "Term 4 2027": ["There are no public holidays in Term 4."], "Term 1 2028": ["Australia Day: Wednesday 26/01/2028 (all classes except AEFS, which starts later)"], "Term 2 2028": ["ANZAC Day: Tuesday 25/04/2028", "King’s Birthday: Monday 12/06/2028"], "Term 3 2028": ["There are no public holidays in Term 3."], "Term 4 2028": ["There are no public holidays in Term 4."]};
 // Courses and units.
 var C=[{"n": "Beginner English", "name": "Statement of Attainment in Beginner English", "code": "901-00038", "need": "4 units", "units": ["Speaking", "Listening", "Reading", "Writing"]}, {"n": "FESOL", "name": "Certificate I in Fundamental English for Speakers of Other Languages", "code": "10982NAT", "need": "5 units", "units": ["Speaking", "Listening", "Reading", "Writing", "Grammar"]}, {"n": "BESOL", "name": "Certificate II in Basic English for Speakers of Other Languages", "code": "10984NAT", "need": "6 units", "units": ["Speaking", "Listening", "Reading", "Writing", "Grammar", "E-learning"]}, {"n": "RESOL", "name": "Certificate II in Routine English for Speakers of Other Languages", "code": "10985NAT", "need": "6 units", "units": ["Speaking", "Listening", "Reading", "Writing", "Grammar", "E-learning"]}, {"n": "EFS", "name": "Certificate III in English for Further Study", "code": "11022NAT", "need": "6 units", "units": ["Speaking", "Listening", "Reading", "Writing", "Grammar", "E-learning"]}, {"n": "AEFS", "name": "Certificate III in Advanced English for Further Study", "code": "11042NAT", "need": "6 units", "units": ["Speaking", "Listening", "Reading", "Writing", "Grammar", "Research"]}];
 var d=document,$=function(i){return d.getElementById(i)},all=function(q){return [].slice.call(d.querySelectorAll(q))};
 function el(t,txt,cls){var e=d.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 function put(k,v){all('[data-t="'+k+'"]').forEach(function(e){e.textContent=v})}
-function day(s){return new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','')}
+function day(s){return new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{weekday:'long',timeZone:'UTC'})+' '+s.split('-').reverse().join('/')}
 function find(a,f){return a.filter(f)[0]}
 
 // Class details live in the link itself (?class=...). The order below must not change, or old links stop working.
@@ -509,7 +510,7 @@ function enc(o){var s='';new TextEncoder().encode(JSON.stringify(o)).forEach(fun
 function dec(t){var s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,function(x){return x.charCodeAt(0)})))}
 var q=new URLSearchParams(location.search),code=q.get('class'),has=false;
 // The page moves to the next term the day after the last one finishes (Sydney time).
-function end(t){return [t[3],t[5],t[7]].sort()[2]}
+function end(t){return t[5]>t[3]?t[5]:t[3]}
 var today=new Date().toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'}),left=T.filter(function(t){return end(t)>=today}).slice(0,4),auto=left.length?left[0][0]:'';
 var first={time0:'9:00',time1:'10:30',term:auto},vals=Object.assign({},first);
 if(code)try{var o=dec(code);if(Array.isArray(o)){vals={};KEYS.forEach(function(k,i){if(typeof o[i]==='string')vals[k]=o[i].slice(0,200)});has=true}}catch(e){}
@@ -521,10 +522,10 @@ function buttons(box,list,on,pick){box.textContent='';list.forEach(function(x){v
 var mine=find(T,function(t){return t[0]===vals.term}),shown=left.slice();
 if(mine&&shown.indexOf(mine)<0)shown.unshift(mine);
 put('termLine',mine?mine[0]+', '+mine[1]:'');
-if(mine){put('term',mine[0]);put('esolStart',day(mine[2]));put('esolEnd',day(mine[3]));put('aefsStart',day(mine[4]));put('aefsEnd',day(mine[5]));put('seeStart',day(mine[6]));put('seeEnd',day(mine[7]))}
-else{$('aefsline').hidden=true;all('[data-t=esolStart]').concat(all('[data-t=seeStart]')).forEach(function(e){e.parentNode.textContent='The new term dates are not here yet. Please ask your teacher.'})}
+if(mine){put('term',mine[0]);put('esolStart',day(mine[2]));put('esolEnd',day(mine[3]));put('aefsStart',day(mine[4]));put('aefsEnd',day(mine[5]))}
+else{all('[data-t=esolStart]').concat(all('[data-t=aefsStart]')).forEach(function(e){e.parentNode.textContent='The new term dates are not here yet. Please ask your teacher.'})}
 function term(n){var t=find(T,function(x){return x[0]===n});if(!t)return;
-put('d_term',t[0]);put('d_eS',day(t[2]));put('d_eF',day(t[3]));put('d_aS',day(t[4]));put('d_aF',day(t[5]));put('d_sS',day(t[6]));put('d_sF',day(t[7]));
+put('d_term',t[0]);put('d_eS',day(t[2]));put('d_eF',day(t[3]));put('d_aS',day(t[4]));put('d_aF',day(t[5]));
 var h=$('hols');h.textContent='';HOL[t[0]].forEach(function(x){h.appendChild(el('li',x))})}
 if(mine){buttons($('terms'),shown.map(function(t){return [t[0],t[0]]}),mine[0],term);term(mine[0])}
 else{$('terms').textContent='The new term dates are not here yet. Please ask your teacher.';var n=$('terms').nextElementSibling;n.hidden=true;n.nextElementSibling.hidden=true}
