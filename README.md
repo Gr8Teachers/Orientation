@@ -9,8 +9,6 @@ Orientation pages and end-of-orientation quizzes for AMEP, SEE and ESOL students
 | St Leonards Quiz | `stlquiz/` | https://gr8teachers.github.io/Orientation/stlquiz/ |
 | Campsie Quiz (AMEP only) | `Campsie/` | https://gr8teachers.github.io/Orientation/Campsie/ |
 
-`St_Leonards/` was the old address of the St Leonards quiz. It sends students to `stlquiz/`, so old links and QR codes still work.
-
 ## Orientation pages
 
 Teachers fill in the yellow boxes and send their class the link at the bottom of "Your class and teacher". The details are kept in the link itself, not on a server. Term dates change by themselves.
