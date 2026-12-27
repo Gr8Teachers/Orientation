@@ -31,6 +31,10 @@ html{scroll-padding-top:var(--pad,0px)}
 @media(max-width:600px){#strip>div{min-height:48px;padding-block:4px}#strip a.name{margin-right:4px}#strip .name b{font-size:26px}#strip .name b+span{display:none}}
 @media(max-height:500px){#strip{display:none}}
 @media(max-width:350px){header>div{padding-inline:14px!important}header img{width:124px!important}h1{font-size:33px!important}#your-rights h1{font-size:26px!important}}
+.ends{flex-wrap:nowrap!important}.ends a{min-height:64px;padding-block:10px!important;gap:12px!important;justify-content:center}.ends a:last-child{justify-content:space-between}
+.ends a:first-child,.ends a:last-child>span{gap:1px!important}.ends a:first-child{flex:1 1 0!important}.ends a:last-child{flex:2 1 0!important}
+.ends span span,.ends a>span:first-child{font-size:14px!important;line-height:1.35}.ends span span:last-child,.ends a:first-child>span:last-child{font-size:19px!important;line-height:1.2!important;letter-spacing:-.005em!important}.ends svg{width:24px;height:24px}
+@media(max-width:600px){.ends a{padding-inline:16px!important}.ends a:last-child{flex-grow:1.4!important}.ends span span:last-child,.ends a:first-child>span:last-child{font-size:17px!important}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 @media print{#top{position:static}#strip{display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}#nav,.ends,#teachers,footer{display:none!important}.page+.page{break-before:page}img,li,tr{break-inside:avoid}}</style></head>
 <body>
