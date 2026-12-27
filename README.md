@@ -7,7 +7,8 @@ Orientation pages and end-of-orientation quizzes for AMEP, SEE and ESOL students
 | St Leonards AMEP/SEE Orientation | `stlamepsee/` | https://gr8teachers.github.io/Orientation/stlamepsee/ |
 | St Leonards ESOL/SEE Orientation | `stlesolsee/` | https://gr8teachers.github.io/Orientation/stlesolsee/ |
 | St Leonards Quiz | `stlquiz/` | https://gr8teachers.github.io/Orientation/stlquiz/ |
-| Campsie Quiz (AMEP only) | `Campsie/` | https://gr8teachers.github.io/Orientation/Campsie/ |
+| Campsie AMEP Orientation | `campsie/` | https://gr8teachers.github.io/Orientation/campsie/ |
+| Campsie Quiz (AMEP only) | `campsiequiz/` | https://gr8teachers.github.io/Orientation/campsiequiz/ |
 
 ## Orientation pages
 
