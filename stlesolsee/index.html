@@ -521,7 +521,7 @@ function buttons(box,list,on,pick){box.textContent='';list.forEach(function(x){v
 // Term dates
 var mine=find(T,function(t){return t[0]===vals.term}),shown=left.slice();
 if(mine&&shown.indexOf(mine)<0)shown.unshift(mine);
-put('termLine',mine?mine[0]+', '+mine[1]:'');
+put('termLine',mine?mine[0]:'');
 if(mine){put('term',mine[0]);put('esolStart',day(mine[2]));put('esolEnd',day(mine[3]));put('aefsStart',day(mine[4]));put('aefsEnd',day(mine[5]))}
 else{all('[data-t=esolStart]').concat(all('[data-t=aefsStart]')).forEach(function(e){e.parentNode.textContent='The new term dates are not here yet. Please ask your teacher.'})}
 function term(n){var t=find(T,function(x){return x[0]===n});if(!t)return;
