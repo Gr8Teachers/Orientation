@@ -253,7 +253,7 @@ const SECTIONS = [
  {title:"Classroom expectations", sub:"Being on time, taking part, face-to-face and online", qs:[
   {p:["all"],q:"Your class starts at 9:00. When should you arrive?",o:["Before 9:00, so you are ready on time","At 9:30","Any time before lunch"],why:"Attend all classes and arrive and leave on time."},
   {p:["all"],q:"What should you do in class?",o:["Join class activities and try your assessments","Sit quietly and do nothing","Use your phone"],why:"Actively take part in your class. Join activities, attempt assessments and follow your teacher's instructions."},
-  {p:["all"],q:"You need to leave class early today. What do you do?",o:["Tell your teacher","Leave without saying anything","Ask a friend to tell the teacher next week"],why:"Arrive and leave on time. If you must come late or leave early, in class or online, tell your teacher."},
+  {p:["all"],q:"You need to leave class early today. What do you do?",o:["Tell your teacher","Leave without saying anything","Ask a friend to tell the teacher next week"],why:"Arrive and leave on time. If you must come late or leave early, in class or online, tell your teacher.",whyESOL:"Arrive and leave on time. If you must come late or leave early, tell your teacher."},
   {p:["all"],q:"Something at home is stopping you from coming to class. What do you do?",o:["Talk to your teacher about it","Stop coming and say nothing","Wait until the end of the term"],why:"Always talk to your teacher about anything that stops you from coming to your TAFE classes."},
   {p:["all"],online:true,q:"In an online class, your teacher asks you to turn on your camera. What do you do?",o:["Turn your camera on","Leave the class","Ignore the teacher"],why:"In online classes, turn your camera or microphone on when your teacher asks."},
   {p:["all"],online:true,q:"What do you need for an online class?",o:["A device with internet, and earphones","Nothing","Only a pen"],why:"For online classes, use a device with internet and bring your own earphones."},
@@ -344,7 +344,9 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(!s|
   if(s.startedAt&&Date.now()-s.startedAt>EXPIRE_MS){localStorage.removeItem(KEY);return}
   S={...S,...s};if(S.name&&!S.startedAt){S.startedAt=Date.now();save()}}catch(e){}}
 const hasMode=()=>S.prog==="AMEP"||S.prog==="SEE";
-const noOnline=()=>hasMode()&&!(S.mode||[]).includes("Online");
+// ESOL has no online classes, so ESOL students count as F2F.
+const noOnline=()=>S.prog==="ESOL"||(hasMode()&&!(S.mode||[]).includes("Online"));
+const whyOf=q=>S.prog==="ESOL"&&q.whyESOL||q.why;
 const onlineOnly=()=>hasMode()&&(S.mode||[]).length===1&&S.mode[0]==="Online";
 const qsFor=si=>SECTIONS[si].campus&&onlineOnly()?[]:SECTIONS[si].qs.filter(q=>(q.p.includes("all")||q.p.includes(S.prog))&&!(q.online&&noOnline())&&!(q.campus&&onlineOnly()));
 const act=()=>SECTIONS.map((_,i)=>i).filter(i=>qsFor(i).length>0);
@@ -428,7 +430,7 @@ $("check").addEventListener("click",()=>{
     if(picked===want){
       document.querySelectorAll(".a.sel").forEach(x=>{x.classList.remove("sel");x.classList.add("right");x.querySelector("i").textContent="✓"});
       document.querySelectorAll(".a").forEach(b=>b.disabled=true);
-      fb.className="fb yes";fb.innerHTML="<b>Correct!</b><span></span>";fb.lastChild.textContent=q.why;fb.hidden=false;
+      fb.className="fb yes";fb.innerHTML="<b>Correct!</b><span></span>";fb.lastChild.textContent=whyOf(q);fb.hidden=false;
       const last=S.cur.i===qsFor(S.cur.si).length-1;
       chk.textContent=last?"Finish this part":"Next question";chk.dataset.mode="next";chk.disabled=false;chk.focus();
     }else{
@@ -440,7 +442,7 @@ $("check").addEventListener("click",()=>{
   if(sel.dataset.oi===String(q.a||0)){
     sel.classList.remove("sel");sel.classList.add("right");sel.querySelector("i").textContent="✓";
     document.querySelectorAll(".a").forEach(b=>b.disabled=true);
-    fb.className="fb yes";fb.innerHTML="<b>Correct!</b><span></span>";fb.lastChild.textContent=q.why;fb.hidden=false;
+    fb.className="fb yes";fb.innerHTML="<b>Correct!</b><span></span>";fb.lastChild.textContent=whyOf(q);fb.hidden=false;
     const last=S.cur.i===qsFor(S.cur.si).length-1;
     chk.textContent=last?"Finish this part":"Next question";chk.dataset.mode="next";chk.disabled=false;chk.focus();
   }else{
@@ -506,6 +508,8 @@ function setupSig(){
 // resume
 load();markProg();
 if(S.name&&S.prog){
+  // Start the part again if its questions have changed since the student began it.
+  if(S.cur&&S.cur.order&&S.cur.order.length!==qsFor(S.cur.si).length){S.cur=null;save()}
   if(S.cur&&S.cur.order){renderQ();show("quiz")}
   else if(allDone()&&S.finishedAt){renderBadge();show("badgeView")}
   else{renderHome();show("home")}
