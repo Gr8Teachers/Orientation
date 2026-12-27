@@ -462,8 +462,8 @@ h1:focus,h2:focus{outline:none}
 <section id="units" style="padding: 56px 0; border-top: 1px solid #C3CCD8; display: flex; flex-wrap: wrap; gap: 24px 56px">
 <h2 style="flex: 1 1 250px; margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; color: #002664; text-wrap: balance">Course and units</h2>
 <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
-<p style="margin: 0; max-width: 700px; text-wrap: pretty">Choose the course for your class. Students then see that course and its units.</p>
-<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><label for="f-course" style="font-weight: 700; color: #002664">Course</label><select id="f-course" data-in="course" style="width: 100%; box-sizing: border-box; min-height: 50px; padding: 8px 14px; border: 2px solid #5B6B80; border-radius: 6px; background: #FFFFFF; color: #22272B; font: inherit"></select></div>
+<p style="margin: 0; max-width: 700px; text-wrap: pretty">Choose one or more courses for your class. Students then see those courses and their units.</p>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span id="f-course-label" style="font-weight: 700; color: #002664">Course</span><div id="courselist" role="group" aria-labelledby="f-course-label" style="display: flex; flex-direction: column"></div></div>
 </div>
 </section>
 <section id="share" style="padding: 56px 0; border-top: 1px solid #C3CCD8; display: flex; flex-wrap: wrap; gap: 24px 56px">
@@ -513,17 +513,20 @@ var q=new URLSearchParams(location.search),code=q.get('class'),has=false;
 function end(t){return t[5]>t[3]?t[5]:t[3]}
 var today=new Date().toLocaleDateString('en-CA',{timeZone:'Australia/Sydney'}),left=T.filter(function(t){return end(t)>=today}).slice(0,4),auto=left.length?left[0][0]:'';
 var first={time0:'9:00',time1:'10:30',term:auto},vals=Object.assign({},first);
-if(code)try{var o=dec(code);if(Array.isArray(o)){vals={};KEYS.forEach(function(k,i){if(typeof o[i]==='string')vals[k]=o[i].slice(0,200)});has=true}}catch(e){}
+if(code)try{var o=dec(code);if(Array.isArray(o)){vals={};KEYS.forEach(function(k,i){if(typeof o[i]==='string')vals[k]=o[i].slice(0,k==='unit'?1000:200)});has=true}}catch(e){}
 if(!T.some(function(t){return t[0]===vals.term}))vals.term=auto;
 var edit=q.has('edit'),view=has&&!edit,base=location.href.split(/[?#]/)[0];
+// The chosen courses, in the order of the list above.
+function picked(){var a=(vals.course||'').split(/,\s*/);return C.filter(function(x){return a.indexOf(x.n)>=0}).map(function(x){return x.n})}
 function buttons(box,list,on,pick){box.textContent='';list.forEach(function(x){var b=el('button',x[1],'pick');b.type='button';b.setAttribute('aria-pressed',x[0]===on);b.onclick=function(){pick(x[0]);[].slice.call(box.children).forEach(function(y){y.setAttribute('aria-pressed',y===b)})};box.appendChild(b)})}
 
-// A class with a course sees only the dates for that course.
-var own=view&&C.some(function(x){return x.n===vals.course})?vals.course:'';
-if(own){all('[data-g]').forEach(function(e){if(e.dataset.g!==(own==='AEFS'?'aefs':'esol'))e.remove()});all('[data-c]').forEach(function(e){e.textContent=own})}
+// A class with courses sees only the dates for those courses.
+var own=view?picked():[],aefs=own.indexOf('AEFS')>=0,esol=own.filter(function(n){return n!=='AEFS'});
+if(own.length){all('[data-g]').forEach(function(e){if(!(e.dataset.g==='aefs'?aefs:esol.length))e.remove()});
+all('[data-c]').forEach(function(e){e.textContent=esol.join(', ').replace(/, ([^,]*)$/,' and $1')})}
 var LATER=' (all classes except AEFS, which starts later)';
-function hols(n){var L=HOL[n];if(!own)return L;
-L=own==='AEFS'?L.filter(function(x){return x.indexOf(LATER)<0}):L.map(function(x){return x.replace(LATER,'')});
+function hols(n){var L=HOL[n];if(!own.length||aefs&&esol.length)return L;
+L=aefs?L.filter(function(x){return x.indexOf(LATER)<0}):L.map(function(x){return x.replace(LATER,'')});
 return L.length?L:['There are no public holidays in '+n.slice(0,6)+'.']}
 
 // Term dates
@@ -543,6 +546,7 @@ function ask(){return el('span','Ask your teacher','ask')}
 all('[data-f]').forEach(function(e){var k=e.dataset.f,v=k==='term'?vals.term:view?vals[k]:'';
 if(!v){e.appendChild(ask());return}
 if(k==='email'&&/^[\w.+-]+@[\w.-]+\.\w+$/.test(v)){var a=el('a',v);a.href='mailto:'+v;e.appendChild(a);return}
+if(k==='course'&&picked().length){picked().forEach(function(n){e.appendChild(el('div',n))});return}
 e.textContent=v});
 (function(){var rows=[];for(var i=0;i<5;i++){var a=view?vals['time'+i]:first['time'+i],b=view?vals['act'+i]:'';if(a||b)rows.push([a||'',b||''])}
 if(!rows.length)rows.push(['','']);
@@ -557,9 +561,9 @@ var G=$('groups');G.textContent='';var h=el('h3','Units'),u=el('ul');h.style.css
 u.style.cssText='margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min('+(c.units.length===4?170:200)+'px,100%),1fr));gap:12px';
 c.units.forEach(function(x){var l=el('li',x);l.style.cssText='box-sizing:border-box;min-height:76px;padding:16px 20px;display:flex;align-items:flex-end;background:#CEBFFF;color:#002664;font-size:22px;line-height:1.1;font-weight:800;border-radius:8px';u.appendChild(l)});
 G.appendChild(h);G.appendChild(u)}
-var set=own;
-buttons($('courses'),C.map(function(x){return [x.n,x.n]}),set||C[0].n,course);course(set||C[0].n);
-if(set){$('courses').hidden=true;$('choose').hidden=true}
+var mix=view?picked():[],list=C.filter(function(x){return !mix.length||mix.indexOf(x.n)>=0});
+buttons($('courses'),list.map(function(x){return [x.n,x.n]}),list[0].n,course);course(list[0].n);
+if(mix.length===1){$('courses').hidden=true;$('choose').hidden=true}
 
 // Teachers: make your class link
 if(view){var tl=$('tlink');tl.textContent='Teachers: change these class details';tl.href=base+'?class='+encodeURIComponent(code)+'&edit=1#teachers'}
@@ -567,10 +571,15 @@ else{
 var ts=left.slice();if(mine&&ts.indexOf(mine)<0)ts.unshift(mine);
 var F={};all('[data-in]').forEach(function(e){F[e.dataset.in]=e});
 ts.forEach(function(t){F.term.add(new Option(t[0],t[0]))});if(!ts.length)F.term.add(new Option('No new term dates yet',''));
-F.course.add(new Option('Choose a course',''));C.forEach(function(c){F.course.add(new Option(c.n,c.n))});
 var start=JSON.stringify(KEYS.map(function(k){return first[k]||''}));
 var link=function(){var a=KEYS.map(function(k){return vals[k]||''}),on=JSON.stringify(a)!==start;
 $('made').hidden=!on;$('hint').hidden=on;$('said').textContent='';if(on){$('f-url').value=base+'?class='+enc(a);$('seeclass').href=$('f-url').value}};
+// A list of tick boxes. Each item is [value, bold text, other text].
+function ticks(box,items,on,change){items.forEach(function(x){var l=el('label'),i=el('input'),t=el('span');i.type='checkbox';i.value=x[0];i.checked=on.indexOf(x[0])>=0;
+l.style.cssText='display:flex;align-items:center;gap:14px;min-height:48px;padding:6px 0;border-bottom:1px solid #C3CCD8;cursor:pointer';i.style.cssText='flex:none;width:24px;height:24px;margin:0;accent-color:#002664';
+t.appendChild(el('strong',x[1]));if(x[2])t.appendChild(d.createTextNode(' '+x[2]));l.appendChild(i);l.appendChild(t);i.onchange=change;box.appendChild(l)})}
+function ticked(box){return [].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value}).join(',')}
+ticks($('courselist'),C.map(function(c){return [c.n,c.n]}),picked(),function(){vals.course=ticked($('courselist'));link()});
 Object.keys(F).forEach(function(k){F[k].value=vals[k]||'';F[k].addEventListener('input',function(){vals[k]=F[k].value.trim();link()})});
 $('local').hidden=location.protocol!=='file:';
 $('f-url').onclick=function(){this.select()};
